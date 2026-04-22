@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesaque Burger</title>
+</head>
+<body style="font-family: Arial; text-align:center; background:#111; color:#fff;">
+<h1>Mesaque Burger 🍔</h1>
+<p>Site funcional com carrinho e pedido via WhatsApp</p>
+
+<div id="products"></div>
+
+<h2>Carrinho</h2>
+<p id="cart"></p>
+<button onclick="checkout()">Finalizar Pedido</button>
+
+<script>
+const products = [
+  { id:1, name:"Burger", price:25 },
+  { id:2, name:"Batata", price:15 }
+];
+
+let cart = [];
+
+function render(){
+  const p = document.getElementById("products");
+  p.innerHTML = products.map(x => 
+    `<div>
+      ${x.name} - R$ ${x.price}
+      <button onclick="add(${x.id})">+</button>
+    </div>`
+  ).join("");
+}
+
+function add(id){
+  const item = products.find(p=>p.id===id);
+  const exist = cart.find(c=>c.id===id);
+  if(exist) exist.qtd++;
+  else cart.push({...item,qtd:1});
+  update();
+}
+
+function update(){
+  document.getElementById("cart").innerText =
+    cart.map(i=> i.name+" x"+i.qtd).join(", ");
+}
+
+function checkout(){
+  let msg = "Pedido:%0A";
+  cart.forEach(i=>{
+    msg += `${i.name} x${i.qtd}%0A`;
+  });
+  window.open("https://wa.me/5511999999999?text="+msg);
+}
+
+render();
+</script>
+</body>
+</html>
